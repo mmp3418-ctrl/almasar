@@ -246,7 +246,7 @@
             transition: max-height 0.45s var(--ease); z-index: 999;
             box-shadow: 0 20px 50px rgba(1, 43, 95, 0.12);
         }
-        .mobile-menu.active { max-height: 620px; overflow-y: auto; }
+        .mobile-menu.active { max-height: 700px; overflow-y: auto; }
         .mobile-menu-inner { padding: 14px 20px 22px; }
         .mobile-link {
             display: flex; align-items: center; gap: 12px;
@@ -518,7 +518,7 @@
         .contact-icon svg { width: 26px; height: 26px; color: var(--white); stroke-width: 2; }
         .contact-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
         .contact-label { font-family: var(--font-heading); font-size: 0.8rem; font-weight: 600; color: var(--gray-500); }
-        .contact-value { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--primary); word-break: break-word; }
+        .contact-value { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--primary); word-break: break-word; direction: ltr; text-align: right; }
         .contact-phones { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
         .contact-phone-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .contact-phone-number { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--primary); direction: ltr; }
@@ -534,6 +534,8 @@
         .phone-action-wa:hover { background: #25D366; color: var(--white); }
         .phone-action-call { background: rgba(1, 43, 95, 0.1); color: var(--primary); }
         .phone-action-call:hover { background: var(--primary); color: var(--white); }
+        .phone-action-mail { background: rgba(193, 28, 34, 0.12); color: var(--accent); }
+        .phone-action-mail:hover { background: var(--accent); color: var(--white); }
         .phone-action svg { width: 14px; height: 14px; }
 
         /* ===== CTA ===== */
@@ -606,6 +608,7 @@
             font-weight: 600; direction: ltr;
         }
         .footer-phone-number svg { width: 14px; height: 14px; color: var(--accent); }
+        .footer-phone-number.mail { direction: ltr; }
         .footer-phone-actions { display: flex; gap: 5px; }
         .footer-phone-btn {
             display: inline-flex; align-items: center; justify-content: center;
@@ -616,6 +619,8 @@
         .footer-phone-btn.wa:hover { background: #25D366; color: var(--white); }
         .footer-phone-btn.call { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.85); }
         .footer-phone-btn.call:hover { background: var(--accent); color: var(--white); }
+        .footer-phone-btn.mail { background: rgba(193, 28, 34, 0.16); color: var(--accent); }
+        .footer-phone-btn.mail:hover { background: var(--accent); color: var(--white); }
         .footer-phone-btn svg { width: 14px; height: 14px; }
         .footer-bottom {
             border-top: 1px solid rgba(255,255,255,0.12);
@@ -685,6 +690,7 @@
         html[dir="ltr"] .contact-phone-actions { margin-right: 0; margin-left: auto; }
         html[dir="ltr"] .company-info-item:hover { transform: translateX(5px); }
         html[dir="ltr"] .company-info-item-value { text-align: left; }
+        html[dir="ltr"] .contact-value { text-align: left; }
 
         /* ===== RESPONSIVE ===== */
         @media (min-width: 640px) {
@@ -752,6 +758,7 @@
             .contact-icon svg { width: 22px; height: 22px; }
             .contact-phone-row { flex-direction: column; align-items: flex-start; gap: 6px; }
             .contact-phone-actions { margin-right: 0; }
+            .contact-value { font-size: 0.92rem; }
             .footer-brand-logo { height: 72px; }
             .footer-brand .logo-name { font-size: 1.12rem; }
             .float-btn, .back-top { width: 48px; height: 48px; }
@@ -764,6 +771,7 @@
             .logo-name { font-size: 0.92rem; }
             .logo-tag { font-size: 0.62rem; }
             .company-info-item-value { font-size: 0.88rem; }
+            .contact-value { font-size: 0.85rem; }
         }
 
         /* ===== ACCESSIBILITY ===== */
@@ -839,6 +847,10 @@
                 <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="mobile-contact-item">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
                     <span dir="ltr">0920112323</span>
+                </a>
+                <a href="mailto:info@almassar.ly" class="mobile-contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                    <span>info@almassar.ly</span>
                 </a>
             </div>
 
@@ -1102,7 +1114,17 @@
                             </div>
                         </div>
 
-                        <div class="contact-item reveal reveal-delay-1">
+                        <a href="mailto:info@almassar.ly" class="contact-item reveal reveal-delay-1">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                            </div>
+                            <div class="contact-text">
+                                <span class="contact-label" data-i18n="contact_email_label">البريد الإلكتروني</span>
+                                <span class="contact-value">info@almassar.ly</span>
+                            </div>
+                        </a>
+
+                        <div class="contact-item reveal reveal-delay-2">
                             <div class="contact-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             </div>
@@ -1113,7 +1135,7 @@
                         </div>
                     </div>
 
-                    <div class="reveal reveal-delay-2" style="display:flex;align-items:center;justify-content:center;">
+                    <div class="reveal reveal-delay-3" style="display:flex;align-items:center;justify-content:center;">
                         <div class="contact-item" style="width:100%;cursor:default;">
                             <div class="contact-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
@@ -1140,8 +1162,9 @@
                                 <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
                                 <span data-i18n="cta_btn_whatsapp">تواصل عبر واتساب</span>
                             </a>
-                            <a href="tel:0920112323" class="btn btn-glass">
-                                <span data-i18n="cta_btn_call">اتصل بنا</span>
+                            <a href="mailto:info@almassar.ly" class="btn btn-glass">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                                <span data-i18n="cta_btn_email">أرسل بريدًا</span>
                             </a>
                         </div>
                     </div>
@@ -1199,6 +1222,17 @@
                                 </a>
                                 <a href="tel:0920112323" class="footer-phone-btn call" aria-label="اتصال">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer-phone-row">
+                            <span class="footer-phone-number mail">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                                info@almassar.ly
+                            </span>
+                            <div class="footer-phone-actions">
+                                <a href="mailto:info@almassar.ly" class="footer-phone-btn mail" aria-label="بريد إلكتروني">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
                                 </a>
                             </div>
                         </div>
@@ -1361,6 +1395,7 @@
                 contact_title: 'We Are Here to Serve You',
                 contact_desc: 'Our team is ready to answer your inquiries at any time.',
                 contact_whatsapp_label: 'WhatsApp / Phone',
+                contact_email_label: 'Email',
                 contact_address_label: 'Address',
                 contact_address: 'Benghazi - Bu Hadi',
                 company_location_label: 'Company Location',
@@ -1368,7 +1403,7 @@
                 cta_title: 'Ready to Start With Us?',
                 cta_desc: 'Contact the Al-Massar Al-Mutajadded team and discover a world of quality and authenticity.',
                 cta_btn_whatsapp: 'Contact via WhatsApp',
-                cta_btn_call: 'Call Us',
+                cta_btn_email: 'Send Email',
                 footer_about: 'A leading company in importing cars and genuine spare parts, committed to the highest quality standards to provide our customers with a reliable experience.',
                 footer_links_title: 'Quick Links',
                 footer_contact_title: 'Contact Us'
