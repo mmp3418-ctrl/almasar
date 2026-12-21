@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#012B5F">
+    <title>شركة المسار المتجدد | لاستيراد السيارات وقطع غيارها</title>
+    <meta name="description" content="شركة المسار المتجدد لاستيراد السيارات وقطع غيارها - تأسست 2026. نستورد أجود السيارات وقطع الغيار الأصلية بأعلى معايير الجودة.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ===== الألوان ===== */
+            --primary: #012B5F;
+            --secondary: #1B65A5;
+            --accent: #C11C22;
+            --light-blue: #DCE5F4;
+            --dark-gray: #555D68;
+
+            /* ===== صورة خلفية الهيرو (عدّلها من هنا) ===== */
+            --hero-bg-image: url('bg.jpg');
+
+            /* ===== الشعار (عدّل مساره من هنا) ===== */
+            --logo-src: url('lo.png');
+
+            --white: #FFFFFF;
+            --off-white: #F7F9FC;
+            --gray-50: #F5F7FA;
+            --gray-100: #E8ECF2;
+            --gray-300: #C5CDD8;
+            --gray-500: #8A93A0;
+            --gray-700: #555D68;
+            --gray-900: #1E2530;
+
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-bg-strong: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px rgba(1, 43, 95, 0.12);
+            --glass-blur: blur(20px) saturate(180%);
+
+            --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+            --font-body: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+
+            --section-y: 100px;
+            --container: 1240px;
+
+            --r-sm: 12px;
+            --r-md: 20px;
+            --r-lg: 28px;
+            --r-xl: 36px;
+            --r-full: 999px;
+
+            --shadow-sm: 0 2px 12px rgba(1, 43, 95, 0.06);
+            --shadow-md: 0 8px 32px rgba(1, 43, 95, 0.1);
+            --shadow-lg: 0 20px 60px rgba(1, 43, 95, 0.15);
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --t-fast: 0.3s var(--ease);
+            --t-normal: 0.5s var(--ease);
+            --t-slow: 0.8s var(--ease);
+
+            --logo-size: 64px;
+            --header-height: 80px;
+            --header-height-scrolled: 68px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--gray-900);
+            background: var(--off-white);
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img, svg, video { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: var(--t-fast); }
+        ul, ol { list-style: none; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; font-size: inherit; color: inherit; }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+
+        .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+        .section { padding: var(--section-y) 0; position: relative; }
+        .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 20px;
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            color: var(--primary);
+            border-radius: var(--r-full);
+            font-family: var(--font-heading);
+            font-size: 0.82rem; font-weight: 600;
+            margin-bottom: 18px; letter-spacing: 0.02em;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        .eyebrow::before {
+            content: ''; width: 6px; height: 6px;
+            background: var(--accent); border-radius: 50%;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            font-weight: 700; color: var(--primary);
+            margin-bottom: 14px; line-height: 1.2;
+        }
+        .section-desc {
+            font-size: clamp(0.95rem, 2vw, 1.08rem);
+            color: var(--gray-700); line-height: 1.8;
+            max-width: 600px; margin: 0 auto;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 10px; padding: 15px 30px;
+            border-radius: var(--r-full);
+            font-family: var(--font-heading);
+            font-size: 0.96rem; font-weight: 600;
+            cursor: pointer; transition: var(--t-fast);
+            white-space: nowrap; position: relative; overflow: hidden;
+            border: 1.5px solid transparent;
+            min-height: 48px;
+        }
+        .btn svg { width: 20px; height: 20px; flex-shrink: 0; transition: var(--t-fast); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(1, 43, 95, 0.25);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(1, 43, 95, 0.35); }
+        .btn-primary:hover svg { transform: translateX(-4px); }
+        .btn-glass {
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            color: var(--primary);
+            border-color: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        .btn-glass:hover { background: rgba(255,255,255,0.95); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(1, 43, 95, 0.18); }
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(193, 28, 34, 0.3);
+        }
+        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(193, 28, 34, 0.45); }
+
+        /* HEADER */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000; height: var(--header-height);
+            display: flex; align-items: center;
+            background: rgba(247, 249, 252, 0.75);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            transition: var(--t-fast);
+        }
+        .header.scrolled {
+            background: rgba(247, 249, 252, 0.96);
+            box-shadow: 0 8px 32px rgba(1, 43, 95, 0.08);
+            height: var(--header-height-scrolled);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 0; }
+        .logo-img {
+            height: var(--logo-size); width: auto;
+            object-fit: contain; transition: var(--t-fast);
+            filter: drop-shadow(0 4px 16px rgba(1, 43, 95, 0.15));
+            flex-shrink: 0;
+        }
+        .logo:hover .logo-img { transform: scale(1.05); }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+        .logo-name {
+            font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700;
+            color: var(--primary); white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .logo-name span { color: var(--secondary); }
+        .logo-tag {
+            font-size: 0.72rem; color: var(--gray-500); font-weight: 500;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .nav { display: none; align-items: center; gap: 2px; }
+        .nav-link {
+            display: flex; align-items: center; padding: 10px 14px;
+            font-family: var(--font-heading); font-size: 0.9rem; font-weight: 500;
+            color: var(--gray-700); border-radius: var(--r-full); transition: var(--t-fast);
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); background: rgba(27, 101, 165, 0.1); }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .lang-btn {
+            display: flex; align-items: center; justify-content: center;
+            min-width: 44px; height: 44px; padding: 0 14px;
+            border-radius: var(--r-full);
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            color: var(--primary);
+            font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700;
+            border: 1.5px solid var(--glass-border); transition: var(--t-fast);
+            box-shadow: var(--glass-shadow);
+        }
+        .lang-btn:hover { background: rgba(255,255,255,0.95); transform: scale(1.05); }
+
+        .header-cta { display: none; padding: 11px 20px; font-size: 0.85rem; min-height: 44px; }
+
+        .hamburger {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            width: 44px; height: 44px; border-radius: var(--r-full);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            gap: 5px; transition: var(--t-fast); flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(1, 43, 95, 0.25);
+        }
+        .hamburger span { display: block; width: 18px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--t-fast); }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-menu {
+            position: fixed; top: var(--header-height); left: 0; right: 0;
+            background: rgba(247, 249, 252, 0.98);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.45s var(--ease); z-index: 999;
+            box-shadow: 0 20px 40px rgba(1, 43, 95, 0.1);
+        }
+        .mobile-menu.active { max-height: 600px; overflow-y: auto; }
+        .mobile-menu-inner { padding: 12px 20px 20px; }
+        .mobile-link {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 18px; font-family: var(--font-heading);
+            font-size: 0.98rem; font-weight: 600; color: var(--gray-700);
+            border-radius: var(--r-md); transition: var(--t-fast); margin-bottom: 4px;
+        }
+        .mobile-link:hover, .mobile-link.active { color: var(--primary); background: rgba(27, 101, 165, 0.1); }
+        .mobile-link svg { width: 20px; height: 20px; color: var(--secondary); flex-shrink: 0; }
+        .mobile-contact { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+        .mobile-contact-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: #EEF3FA;
+            border-radius: var(--r-md); font-family: var(--font-heading);
+            font-size: 0.9rem; font-weight: 600; color: var(--primary); transition: var(--t-fast);
+        }
+        .mobile-contact-item:active { background: var(--light-blue); }
+        .mobile-contact-item svg { width: 18px; height: 18px; color: var(--secondary); flex-shrink: 0; }
+        .mobile-cta { margin-top: 14px; width: 100%; }
+
+        /* ===== HERO (صورة خلفية قابلة للتعديل + بدون دائرة) ===== */
+        .hero {
+            position: relative;
+            padding: 140px 0 90px;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: var(--hero-bg-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: var(--primary);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg,
+                rgba(1, 43, 95, 0.72) 0%,
+                rgba(1, 43, 95, 0.55) 50%,
+                rgba(1, 43, 95, 0.82) 100%);
+            z-index: 1;
+        }
+        .hero-inner { position: relative; z-index: 2; }
+        .hero-content { text-align: center; max-width: 720px; margin: 0 auto; }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 9px 20px; background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            color: var(--white); border-radius: var(--r-full);
+            font-family: var(--font-heading); font-size: 0.82rem; font-weight: 600;
+            margin-bottom: 24px; border: 1px solid rgba(193, 28, 34, 0.5);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .hero-eyebrow .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(193, 28, 34, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(193, 28, 34, 0); }
+        }
+        .hero-title {
+            font-size: clamp(1.9rem, 6vw, 4rem);
+            font-weight: 700; color: var(--white); line-height: 1.15;
+            margin-bottom: 20px; letter-spacing: -0.03em;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+        .hero-title .accent { color: var(--light-blue); }
+        .hero-desc {
+            font-size: clamp(0.98rem, 2vw, 1.12rem);
+            color: rgba(255,255,255,0.95); line-height: 1.8;
+            max-width: 560px; margin: 0 auto 32px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+        /* SERVICES */
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r-lg); padding: 32px 26px;
+            transition: var(--t-normal); position: relative;
+            overflow: hidden; box-shadow: var(--glass-shadow);
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0); transform-origin: right; transition: var(--t-normal);
+        }
+        .service-card:hover {
+            transform: translateY(-6px); background: var(--glass-bg-strong);
+            box-shadow: 0 24px 60px rgba(1, 43, 95, 0.2);
+            border-color: rgba(193, 28, 34, 0.5);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon {
+            width: 60px; height: 60px; border-radius: var(--r-md);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; transition: var(--t-normal);
+            box-shadow: 0 8px 24px rgba(1, 43, 95, 0.2);
+        }
+        .service-icon svg { width: 28px; height: 28px; color: var(--white); stroke-width: 1.8; transition: var(--t-fast); }
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            transform: rotate(-5deg) scale(1.08);
+            box-shadow: 0 12px 32px rgba(193, 28, 34, 0.4);
+        }
+        .service-title { font-family: var(--font-heading); font-size: 1.12rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .service-desc { font-size: 0.93rem; color: var(--gray-700); line-height: 1.75; }
+
+        /* ABOUT */
+        .about { background: var(--off-white); }
+        .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .about-content .section-title { text-align: right; }
+        .about-content .section-desc { text-align: right; margin: 0 0 20px; }
+        .about-text { font-size: 1rem; color: var(--gray-700); line-height: 1.85; margin-bottom: 14px; }
+        .about-list { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+        .about-list-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 16px; background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r-md); box-shadow: var(--glass-shadow);
+            transition: var(--t-fast);
+        }
+        .about-list-item:hover { transform: translateX(-6px); background: var(--glass-bg-strong); }
+        .about-list-item .check {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; box-shadow: 0 4px 12px rgba(193, 28, 34, 0.3);
+        }
+        .about-list-item .check svg { width: 15px; height: 15px; color: var(--white); stroke-width: 3; }
+        .about-list-item span { font-family: var(--font-heading); font-size: 0.93rem; font-weight: 600; color: var(--primary); }
+
+        /* WHY US */
+        .why-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        .why-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r-lg); padding: 28px 24px;
+            transition: var(--t-normal); position: relative;
+            box-shadow: var(--glass-shadow);
+        }
+        .why-card:hover {
+            border-color: rgba(193, 28, 34, 0.5);
+            box-shadow: 0 20px 50px rgba(1, 43, 95, 0.15);
+            transform: translateY(-4px); background: var(--glass-bg-strong);
+        }
+        .why-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 48px; height: 48px; border-radius: var(--r-md);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white); font-family: var(--font-heading);
+            font-size: 1.15rem; font-weight: 700; margin-bottom: 16px;
+            transition: var(--t-fast); box-shadow: 0 8px 24px rgba(1, 43, 95, 0.2);
+        }
+        .why-card:hover .why-num {
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            transform: rotate(-5deg) scale(1.08);
+            box-shadow: 0 12px 32px rgba(193, 28, 34, 0.4);
+        }
+        .why-title { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .why-desc { font-size: 0.9rem; color: var(--gray-700); line-height: 1.7; }
+
+        /* COMPANY INFO */
+        .company-info-section { padding: 60px 0; background: var(--white); }
+        .company-info-card {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--r-xl); padding: 48px 32px;
+            color: var(--white); overflow: hidden;
+            box-shadow: 0 30px 80px rgba(1, 43, 95, 0.3);
+        }
+        .company-info-card::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(193, 28, 34, 0.25), transparent 70%);
+            border-radius: 50%;
+        }
+        .company-info-card::after {
+            content: ''; position: absolute; bottom: -50%; left: -20%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(220, 229, 244, 0.2), transparent 70%);
+            border-radius: 50%;
+        }
+        .company-info-content { position: relative; z-index: 1; }
+        .company-info-header { text-align: center; margin-bottom: 32px; }
+        .company-info-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 68px; height: 68px; border-radius: var(--r-lg);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px); margin-bottom: 16px;
+            border: 2px solid rgba(193, 28, 34, 0.4);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+        .company-info-icon svg { width: 34px; height: 34px; color: var(--light-blue); stroke-width: 2; }
+        .company-info-title { font-family: var(--font-heading); font-size: clamp(1.35rem, 3.5vw, 2rem); font-weight: 700; color: var(--white); margin-bottom: 6px; }
+        .company-info-subtitle { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+        .company-info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 0 auto; }
+        .company-info-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 16px 18px; background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--r-md); transition: var(--t-fast);
+        }
+        .company-info-item:hover { background: rgba(255,255,255,0.14); transform: translateX(-4px); border-color: rgba(193, 28, 34, 0.4); }
+        .company-info-item-icon {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; box-shadow: 0 6px 20px rgba(193, 28, 34, 0.4);
+        }
+        .company-info-item-icon svg { width: 20px; height: 20px; color: var(--white); stroke-width: 2.2; }
+        .company-info-item-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+        .company-info-item-label { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: 0.02em; }
+        .company-info-item-value { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 700; color: var(--white); word-break: break-word; direction: ltr; text-align: right; }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .contact-info { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+        .contact-item {
+            display: flex; align-items: center; gap: 16px;
+            padding: 20px 22px; background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r-lg); transition: var(--t-normal);
+            box-shadow: var(--glass-shadow);
+        }
+        .contact-item:hover {
+            border-color: rgba(193, 28, 34, 0.5);
+            box-shadow: 0 20px 50px rgba(1, 43, 95, 0.15);
+            transform: translateY(-3px); background: var(--glass-bg-strong);
+        }
+        .contact-icon {
+            width: 52px; height: 52px; border-radius: var(--r-md);
+            background: linear-gradient(135deg, var(--accent), #E23A40);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; box-shadow: 0 8px 24px rgba(193, 28, 34, 0.35);
+        }
+        .contact-icon svg { width: 24px; height: 24px; color: var(--white); stroke-width: 2; }
+        .contact-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+        .contact-label { font-family: var(--font-heading); font-size: 0.8rem; font-weight: 600; color: var(--gray-500); }
+        .contact-value { font-family: var(--font-heading); font-size: 0.98rem; font-weight: 600; color: var(--primary); word-break: break-word; }
+        .contact-phones { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+        .contact-phone-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .contact-phone-number { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--primary); direction: ltr; }
+        .contact-phone-actions { display: flex; gap: 6px; margin-right: auto; }
+        .phone-action {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 7px 12px; border-radius: var(--r-full);
+            font-family: var(--font-heading); font-size: 0.72rem; font-weight: 600;
+            transition: var(--t-fast); text-decoration: none; white-space: nowrap;
+            min-height: 32px;
+        }
+        .phone-action-wa { background: rgba(37, 211, 102, 0.15); color: #128C4B; }
+        .phone-action-wa:hover { background: #25D366; color: var(--white); }
+        .phone-action-call { background: rgba(1, 43, 95, 0.1); color: var(--primary); }
+        .phone-action-call:hover { background: var(--primary); color: var(--white); }
+        .phone-action svg { width: 14px; height: 14px; }
+
+        /* CTA */
+        .cta-section { padding: 60px 0 90px; }
+        .cta-card {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--r-xl); padding: 56px 28px;
+            text-align: center; color: var(--white);
+            overflow: hidden; box-shadow: 0 30px 80px rgba(1, 43, 95, 0.25);
+        }
+        .cta-card::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(193, 28, 34, 0.2), transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+        .cta-title { font-family: var(--font-heading); font-size: clamp(1.35rem, 4vw, 2.2rem); font-weight: 700; color: var(--white); margin-bottom: 14px; line-height: 1.25; }
+        .cta-desc { font-size: 1rem; color: rgba(255,255,255,0.9); margin-bottom: 28px; line-height: 1.7; }
+        .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+        /* FOOTER */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.75);
+            padding: 56px 0 0; position: relative; overflow: hidden;
+        }
+        .footer::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent), var(--light-blue));
+        }
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; }
+        .footer-brand-logo { height: 80px; width: auto; margin-bottom: 18px; filter: drop-shadow(0 6px 24px rgba(193, 28, 34, 0.25)); transition: var(--t-fast); }
+        .footer-brand-logo:hover { transform: scale(1.05); }
+        .footer-brand .logo-name { color: var(--white); font-size: 1.25rem; }
+        .footer-brand .logo-name span { color: var(--light-blue); }
+        .footer-brand .logo-tag { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+        .footer-about { font-size: 0.92rem; line-height: 1.8; color: rgba(255,255,255,0.75); margin-top: 14px; }
+        .footer-col-title {
+            font-family: var(--font-heading); font-size: 0.98rem; font-weight: 700;
+            color: var(--white); margin-bottom: 16px;
+            padding-bottom: 10px; position: relative;
+        }
+        .footer-col-title::after {
+            content: ''; position: absolute; bottom: 0; right: 0;
+            width: 36px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), #E23A40);
+            border-radius: 3px;
+        }
+        .footer-links { display: flex; flex-direction: column; gap: 10px; }
+        .footer-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.9rem; color: rgba(255,255,255,0.75); transition: var(--t-fast);
+        }
+        .footer-link:hover { color: var(--light-blue); transform: translateX(-4px); }
+        .footer-link svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+        .footer-phones { display: flex; flex-direction: column; gap: 10px; }
+        .footer-phone-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .footer-phone-number {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.9rem; color: rgba(255,255,255,0.85);
+            font-weight: 600; direction: ltr;
+        }
+        .footer-phone-number svg { width: 14px; height: 14px; color: var(--accent); }
+        .footer-phone-actions { display: flex; gap: 5px; }
+        .footer-phone-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: var(--r-full);
+            transition: var(--t-fast); text-decoration: none;
+        }
+        .footer-phone-btn.wa { background: rgba(37, 211, 102, 0.15); color: #25D366; }
+        .footer-phone-btn.wa:hover { background: #25D366; color: var(--white); }
+        .footer-phone-btn.call { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); }
+        .footer-phone-btn.call:hover { background: var(--accent); color: var(--white); }
+        .footer-phone-btn svg { width: 14px; height: 14px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0; display: flex; flex-direction: column;
+            align-items: center; gap: 14px; text-align: center; font-size: 0.82rem;
+        }
+        .footer-social { display: flex; gap: 10px; }
+        .social-btn {
+            width: 42px; height: 42px; border-radius: var(--r-md);
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--t-fast); border: 1px solid rgba(255,255,255,0.12);
+        }
+        .social-btn:hover { background: linear-gradient(135deg, var(--accent), #E23A40); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(193, 28, 34, 0.4); }
+        .social-btn svg { width: 20px; height: 20px; color: var(--white); }
+
+        /* FLOATING BUTTONS */
+        .float-buttons {
+            position: fixed; bottom: 16px; left: 16px;
+            display: flex; flex-direction: column; gap: 8px; z-index: 900;
+        }
+        .float-btn {
+            width: 52px; height: 52px; border-radius: var(--r-md);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            transition: var(--t-fast);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        }
+        .float-btn svg { width: 24px; height: 24px; }
+        .float-btn:hover { transform: translateY(-3px) scale(1.05); }
+        .float-whatsapp { background: linear-gradient(135deg, #25D366, #128C4B); color: var(--white); }
+        .float-call { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); }
+        .float-lang {
+            background: rgba(255,255,255,0.9); color: var(--primary);
+            border: 2px solid rgba(193, 28, 34, 0.4);
+            font-family: var(--font-heading); font-weight: 700; font-size: 0.82rem;
+        }
+        .float-lang:hover { background: linear-gradient(135deg, var(--accent), #E23A40); color: var(--white); }
+
+        .back-top {
+            position: fixed; bottom: 16px; right: 16px;
+            width: 52px; height: 52px; border-radius: var(--r-md);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white); display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 12px 40px rgba(1, 43, 95, 0.3);
+            opacity: 0; visibility: hidden; transform: translateY(20px);
+            transition: var(--t-fast); z-index: 900;
+        }
+        .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-top:hover { transform: translateY(-4px); }
+        .back-top svg { width: 24px; height: 24px; }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.08s; }
+        .reveal-delay-2 { transition-delay: 0.16s; }
+        .reveal-delay-3 { transition-delay: 0.24s; }
+
+        /* RTL/LTR */
+        html[dir="ltr"] .float-buttons { left: auto; right: 16px; }
+        html[dir="ltr"] .back-top { right: auto; left: 16px; }
+        html[dir="ltr"] .btn-primary:hover svg { transform: translateX(4px); }
+        html[dir="ltr"] .about-list-item:hover,
+        html[dir="ltr"] .footer-link:hover { transform: translateX(6px); }
+        html[dir="ltr"] .contact-phone-actions { margin-right: 0; margin-left: auto; }
+        html[dir="ltr"] .company-info-item:hover { transform: translateX(4px); }
+        html[dir="ltr"] .company-info-item-value { text-align: left; }
+
+        /* RESPONSIVE */
+        @media (min-width: 640px) {
+            .container { padding: 0 32px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .company-info-grid { grid-template-columns: repeat(2, 1fr); }
+            .company-info-card { padding: 64px 48px; }
+            .cta-card { padding: 72px 48px; }
+        }
+
+        @media (min-width: 768px) {
+            .nav { display: flex; }
+            .hamburger { display: none; }
+            .mobile-menu { display: none; }
+            .header-cta { display: inline-flex; }
+            .hero { padding: 150px 0 100px; }
+            .hero-content { text-align: right; margin: 0; }
+            .hero-desc { margin: 0 0 32px; }
+            .hero-actions { justify-content: flex-start; }
+            .about-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+            .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; }
+            .footer-bottom { flex-direction: row; justify-content: space-between; text-align: right; }
+        }
+
+        @media (min-width: 1024px) {
+            :root { --section-y: 110px; }
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+            .why-grid { grid-template-columns: repeat(4, 1fr); }
+            .company-info-card { padding: 80px 64px; }
+            .cta-card { padding: 90px 64px; }
+        }
+
+        @media (max-width: 767px) {
+            :root {
+                --section-y: 56px;
+                --logo-size: 52px;
+                --header-height: 72px;
+                --header-height-scrolled: 64px;
+            }
+            .container { padding: 0 16px; }
+            .logo { gap: 10px; }
+            .logo-name { font-size: 1.02rem; }
+            .logo-tag { font-size: 0.68rem; }
+            .mobile-menu { top: var(--header-height); }
+            .mobile-menu.active { top: var(--header-height-scrolled); }
+            .header.scrolled .mobile-menu { top: var(--header-height-scrolled); }
+            .hero { padding: 110px 0 70px; min-height: auto; }
+            .hero-eyebrow { font-size: 0.75rem; padding: 8px 16px; }
+            .hero-actions .btn { flex: 1 1 100%; padding: 14px 20px; font-size: 0.92rem; }
+            .section-head { margin-bottom: 36px; }
+            .service-card, .why-card { padding: 24px 20px; }
+            .service-icon { width: 54px; height: 54px; margin-bottom: 16px; }
+            .service-icon svg { width: 24px; height: 24px; }
+            .company-info-card { padding: 40px 20px; }
+            .company-info-icon { width: 58px; height: 58px; }
+            .company-info-icon svg { width: 28px; height: 28px; }
+            .company-info-item { padding: 14px 16px; gap: 12px; }
+            .company-info-item-icon { width: 38px; height: 38px; }
+            .company-info-item-icon svg { width: 18px; height: 18px; }
+            .company-info-item-value { font-size: 0.95rem; text-align: right; }
+            .cta-card { padding: 44px 22px; }
+            .cta-buttons .btn { flex: 1 1 100%; }
+            .contact-item { padding: 16px 18px; gap: 14px; }
+            .contact-icon { width: 46px; height: 46px; }
+            .contact-icon svg { width: 22px; height: 22px; }
+            .contact-phone-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .contact-phone-actions { margin-right: 0; }
+            .footer-brand-logo { height: 70px; }
+            .footer-brand .logo-name { font-size: 1.1rem; }
+            .float-btn, .back-top { width: 48px; height: 48px; }
+            .float-btn svg, .back-top svg { width: 22px; height: 22px; }
+        }
+
+        @media (max-width: 380px) {
+            :root { --header-height: 66px; --header-height-scrolled: 60px; --logo-size: 46px; }
+            .container { padding: 0 12px; }
+            .logo-name { font-size: 0.92rem; }
+            .logo-tag { font-size: 0.62rem; }
+            .company-info-item-value { font-size: 0.88rem; }
+        }
+
+        /* ACCESSIBILITY */
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+        ::selection { background: var(--accent); color: var(--white); }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--off-white); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 5px; border: 2px solid var(--off-white);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#home" class="logo" aria-label="شركة المسار المتجدد">
+                <img src="lo.png" alt="شعار شركة المسار المتجدد" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-name">شركة <span>المسار المتجدد</span></span>
+                    <span class="logo-tag">لاستيراد السيارات وقطع غيارها</span>
+                </div>
+            </a>
+
+            <nav class="nav" aria-label="القائمة الرئيسية">
+                <a href="#home" class="nav-link active" data-nav="home">الرئيسية</a>
+                <a href="#services" class="nav-link" data-nav="services">خدماتنا</a>
+                <a href="#about" class="nav-link" data-nav="about">من نحن</a>
+                <a href="#contact" class="nav-link" data-nav="contact">تواصل معنا</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="lang-btn" id="langBtn" aria-label="تبديل اللغة">
+                    <span data-i18n="lang_btn">EN</span>
+                </button>
+                <a href="#contact" class="btn btn-primary header-cta">
+                    <span data-i18n="header_cta">تواصل معنا</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#home" class="mobile-link active" data-nav="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span data-i18n="nav_home">الرئيسية</span>
+            </a>
+            <a href="#services" class="mobile-link" data-nav="services">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6"/><path d="m4.22 4.22 4.24 4.24m3.08 3.08 4.24 4.24"/><path d="M1 12h6m6 0h6"/><path d="m4.22 19.78 4.24-4.24m3.08-3.08 4.24-4.24"/></svg>
+                <span data-i18n="nav_services">خدماتنا</span>
+            </a>
+            <a href="#about" class="mobile-link" data-nav="about">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span data-i18n="nav_about">من نحن</span>
+            </a>
+            <a href="#contact" class="mobile-link" data-nav="contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span data-i18n="nav_contact">تواصل معنا</span>
+            </a>
+
+            <div class="mobile-contact">
+                <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="mobile-contact-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                    <span dir="ltr">0920112323</span>
+                </a>
+            </div>
+
+            <a href="#contact" class="btn btn-primary mobile-cta">
+                <span data-i18n="header_cta">تواصل معنا</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+            <div class="container hero-inner">
+                <div class="hero-content reveal">
+                    <div class="hero-eyebrow">
+                        <span class="dot"></span>
+                        <span data-i18n="hero_eyebrow">تأسست عام 2026 · مسار متجدد</span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero_title">
+                        مسارك نحو <span class="accent">السيارات</span><br>الموثوقة
+                    </h1>
+                    <p class="hero-desc" data-i18n="hero_desc">
+                        نستورد أجود السيارات وقطع الغيار الأصلية بأعلى معايير الجودة، لنضمن لك تجربة قيادة آمنة وموثوقة في كل طريق.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn btn-accent">
+                            <span data-i18n="hero_btn_primary">اكتشف خدماتنا</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-glass">
+                            <span data-i18n="hero_btn_secondary">تواصل معنا</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow" data-i18n="services_eyebrow">خدماتنا</span>
+                    <h2 class="section-title" data-i18n="services_title">ما الذي نقدمه لك</h2>
+                    <p class="section-desc" data-i18n="services_desc">حلول متكاملة في استيراد السيارات وقطع الغيار بأعلى معايير الجودة العالمية.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="service1_title">استيراد السيارات</h3>
+                        <p class="service-desc" data-i18n="service1_desc">استيراد أجود أنواع السيارات من مصادر عالمية موثوقة وفق أعلى معايير الجودة.</p>
+                    </div>
+
+                    <div class="service-card reveal reveal-delay-1">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="service2_title">قطع الغيار الأصلية</h3>
+                        <p class="service-desc" data-i18n="service2_desc">توفير قطع غيار أصلية لجميع أنواع السيارات بضمان الجودة والأصالة.</p>
+                    </div>
+
+                    <div class="service-card reveal reveal-delay-2">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="service3_title">التوريد</h3>
+                        <p class="service-desc" data-i18n="service3_desc">توفير السيارات وقطع الغيار للسوق المحلي بجودة عالية واستمرارية في التوريد.</p>
+                    </div>
+
+                    <div class="service-card reveal reveal-delay-3">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="service4_title">التوزيع</h3>
+                        <p class="service-desc" data-i18n="service4_desc">شبكة توزيع متكاملة توصل السيارات وقطع الغيار إلى العملاء والشركاء بكفاءة عالية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content reveal">
+                        <span class="eyebrow" data-i18n="about_eyebrow">من نحن</span>
+                        <h2 class="section-title" data-i18n="about_title">شركة المسار المتجدد</h2>
+                        <p class="section-desc" data-i18n="about_desc">رؤية جديدة تُشرق في عالم استيراد السيارات وقطع الغيار.</p>
+                        <p class="about-text" data-i18n="about_p1">في قلب عام 2026، وُلدت شركة المسار المتجدد لاستيراد السيارات وقطع غيارها لتعلن عن انطلاقة استثنائية في عالم الجودة والأصالة.</p>
+                        
+                        <div class="about-list">
+                            <div class="about-list-item">
+                                <div class="check">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </div>
+                                <span data-i18n="about_list1">سيارات بجودة عالية</span>
+                            </div>
+                            <div class="about-list-item">
+                                <div class="check">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </div>
+                                <span data-i18n="about_list2">قطع غيار أصلية مضمونة</span>
+                            </div>
+                            <div class="about-list-item">
+                                <div class="check">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </div>
+                                <span data-i18n="about_list3">خبرة استيرادية عريقة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal reveal-delay-1">
+                        <div class="company-info-card">
+                            <div class="company-info-content">
+                                <div class="company-info-header">
+                                    <h2 class="company-info-title" data-i18n="company_info_title">بيانات الشركة الرسمية</h2>
+                                    <p class="company-info-subtitle" data-i18n="company_info_subtitle">السجل التجاري والبيانات الرسمية المعتمدة</p>
+                                </div>
+                                <div class="company-info-grid" style="grid-template-columns: 1fr;">
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_capital_label">رأس المال</span>
+                                            <span class="company-info-item-value" data-i18n="company_info_capital_value">3.000.000 دينار ليبي</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_reg_label">رقم السجل التجاري</span>
+                                            <span class="company-info-item-value">0091-11-26</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_date_label">تاريخ التأسيس</span>
+                                            <span class="company-info-item-value">12/11/2026</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_license_label">رقم الترخيص</span>
+                                            <span class="company-info-item-value">1585-2026</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.58 1.24"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_tax_label">الرقم الضريبي</span>
+                                            <span class="company-info-item-value">22820 بنغازي</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_chamber_label">رقم الغرفة التجارية</span>
+                                            <span class="company-info-item-value">114847-34180</span>
+                                        </div>
+                                    </div>
+                                    <div class="company-info-item">
+                                        <div class="company-info-item-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+                                        </div>
+                                        <div class="company-info-item-text">
+                                            <span class="company-info-item-label" data-i18n="company_info_stat_label">الرمز الإحصائي</span>
+                                            <span class="company-info-item-value">101417-11</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY US -->
+        <section class="section" id="why">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow" data-i18n="why_eyebrow">لماذا نحن؟</span>
+                    <h2 class="section-title" data-i18n="why_title">أسباب تجعلنا خيارك الأول</h2>
+                    <p class="section-desc" data-i18n="why_desc">نلتزم بأعلى معايير الجودة في كل خطوة من رحلتنا.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card reveal">
+                        <div class="why-num">01</div>
+                        <h3 class="why-title" data-i18n="why1_title">جودة استثنائية</h3>
+                        <p class="why-desc" data-i18n="why1_desc">نختار سياراتنا وقطع غيارنا بعناية فائقة وفق معايير جودة عالية.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-1">
+                        <div class="why-num">02</div>
+                        <h3 class="why-title" data-i18n="why2_title">مصادر موثوقة</h3>
+                        <p class="why-desc" data-i18n="why2_desc">نتعامل مع أفضل المصانع والموردين العالميين للسيارات وقطع الغيار.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-2">
+                        <div class="why-num">03</div>
+                        <h3 class="why-title" data-i18n="why3_title">خبرة استيرادية</h3>
+                        <p class="why-desc" data-i18n="why3_desc">نستفيد من الخبرة العريقة في استيراد السيارات وقطع الغيار.</p>
+                    </div>
+                    <div class="why-card reveal reveal-delay-3">
+                        <div class="why-num">04</div>
+                        <h3 class="why-title" data-i18n="why4_title">اختيار دقيق</h3>
+                        <p class="why-desc" data-i18n="why4_desc">نهتم بأدق التفاصيل من اختيار السيارة حتى وصولها للعميل.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT (بدون إيميل، بدون خريطة — العنوان اسم فقط) -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow" data-i18n="contact_eyebrow">تواصل معنا</span>
+                    <h2 class="section-title" data-i18n="contact_title">نحن هنا لخدمتك</h2>
+                    <p class="section-desc" data-i18n="contact_desc">فريقنا جاهز للإجابة على استفساراتك في أي وقت.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item reveal">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="contact-text">
+                                <span class="contact-label" data-i18n="contact_whatsapp_label">واتساب / هاتف</span>
+                                <div class="contact-phones">
+                                    <div class="contact-phone-row">
+                                        <span class="contact-phone-number">0920112323</span>
+                                        <div class="contact-phone-actions">
+                                            <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="phone-action phone-action-wa" aria-label="واتساب">
+                                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                                                <span>واتساب</span>
+                                            </a>
+                                            <a href="tel:0920112323" class="phone-action phone-action-call" aria-label="اتصال">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                                <span>اتصال</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item reveal reveal-delay-1">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="contact-text">
+                                <span class="contact-label" data-i18n="contact_address_label">العنوان</span>
+                                <span class="contact-value" data-i18n="contact_address">بنغازي - بوهادي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نص فقط بدلاً من زر الخريطة -->
+                    <div class="reveal reveal-delay-2" style="display:flex;align-items:center;justify-content:center;">
+                        <div class="contact-item" style="width:100%;cursor:default;">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                            </div>
+                            <div class="contact-text">
+                                <span class="contact-label" data-i18n="company_location_label">موقع الشركة</span>
+                                <span class="contact-value" data-i18n="company_location">بنغازي - بوهادي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-card reveal">
+                    <div class="cta-inner">
+                        <h2 class="cta-title" data-i18n="cta_title">هل أنت مستعد للبدء معنا؟</h2>
+                        <p class="cta-desc" data-i18n="cta_desc">تواصل مع فريق المسار المتجدد واكتشف عالمًا من الجودة والأصالة.</p>
+                        <div class="cta-buttons">
+                            <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="btn btn-accent">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                                <span data-i18n="cta_btn_whatsapp">تواصل عبر واتساب</span>
+                            </a>
+                            <a href="tel:0920112323" class="btn btn-glass">
+                                <span data-i18n="cta_btn_call">اتصل بنا</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="lo.png" alt="شعار المسار المتجدد" class="footer-brand-logo">
+                    <div class="logo-text">
+                        <span class="logo-name">شركة <span>المسار المتجدد</span></span>
+                        <span class="logo-tag">لاستيراد السيارات وقطع غيارها</span>
+                    </div>
+                    <p class="footer-about" data-i18n="footer_about">شركة رائدة في استيراد السيارات وقطع الغيار الأصلية، نلتزم بأعلى معايير الجودة لنقدم لعملائنا تجربة موثوقة.</p>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title" data-i18n="footer_links_title">روابط سريعة</h3>
+                    <div class="footer-links">
+                        <a href="#home" class="footer-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <span data-i18n="nav_home">الرئيسية</span>
+                        </a>
+                        <a href="#services" class="footer-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <span data-i18n="nav_services">خدماتنا</span>
+                        </a>
+                        <a href="#about" class="footer-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <span data-i18n="nav_about">من نحن</span>
+                        </a>
+                        <a href="#contact" class="footer-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <span data-i18n="nav_contact">تواصل معنا</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title" data-i18n="footer_contact_title">تواصل معنا</h3>
+                    <div class="footer-phones">
+                        <div class="footer-phone-row">
+                            <span class="footer-phone-number">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                0920112323
+                            </span>
+                            <div class="footer-phone-actions">
+                                <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="footer-phone-btn wa" aria-label="واتساب">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                                </a>
+                                <a href="tel:0920112323" class="footer-phone-btn call" aria-label="اتصال">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="footer-phone-row">
+                            <span class="footer-phone-number">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                بنغازي - بوهادي
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 شركة المسار المتجدد — جميع الحقوق محفوظة</span>
+                <div class="footer-social">
+                    <a href="#" class="social-btn" aria-label="فيسبوك">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="social-btn" aria-label="إنستغرام">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://wa.me/218920112323" class="social-btn" aria-label="واتساب">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="float-buttons">
+        <a href="https://wa.me/218920112323" target="_blank" rel="noopener" class="float-btn float-whatsapp" aria-label="واتساب">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.89.53 3.66 1.44 5.18L2 22l4.99-1.31A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+        <a href="tel:0920112323" class="float-btn float-call" aria-label="اتصال">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <button class="float-btn float-lang" id="floatLangBtn" aria-label="تبديل اللغة">EN</button>
+    </div>
+
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <script>
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        }, { passive: true });
+
+        // ===== HAMBURGER =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', mobileMenu.classList.contains('active'));
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // ===== BACK TO TOP =====
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) backTop.classList.add('visible');
+            else backTop.classList.remove('visible');
+        }, { passive: true });
+        backTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== ACTIVE NAV ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) current = section.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.nav === current);
+            });
+        }, { passive: true });
+
+        // ===== LANGUAGE SWITCH =====
+        const translations = {
+            en: {
+                lang_btn: 'AR',
+                header_cta: 'Contact Us',
+                nav_home: 'Home',
+                nav_services: 'Services',
+                nav_about: 'About',
+                nav_contact: 'Contact',
+                hero_eyebrow: 'Founded 2026 · Renewed Path',
+                hero_title: 'Your Path to <span class="accent">Trusted</span><br>Cars',
+                hero_desc: 'We import the finest cars and genuine spare parts with the highest quality standards, ensuring a safe and reliable driving experience on every road.',
+                hero_btn_primary: 'Discover Services',
+                hero_btn_secondary: 'Contact Us',
+                services_eyebrow: 'Our Services',
+                services_title: 'What We Offer You',
+                services_desc: 'Integrated solutions in importing cars and spare parts with the highest international quality standards.',
+                service1_title: 'Car Import',
+                service1_desc: 'Importing the finest cars from reliable global sources with the highest quality standards.',
+                service2_title: 'Genuine Spare Parts',
+                service2_desc: 'Providing genuine spare parts for all car types with quality and authenticity guarantee.',
+                service3_title: 'Supply',
+                service3_desc: 'Providing cars and spare parts to the local market with high quality and continuous supply.',
+                service4_title: 'Distribution',
+                service4_desc: 'Integrated distribution network delivering cars and spare parts to customers and partners efficiently.',
+                about_eyebrow: 'About Us',
+                about_title: 'Al-Massar Al-Mutajadded',
+                about_desc: 'A new vision shining in the world of car and spare parts import.',
+                about_p1: 'In 2026, Al-Massar Al-Mutajadded for Car and Spare Parts Import was born, announcing an exceptional launch in the world of quality and authenticity.',
+                about_list1: 'High-quality cars',
+                about_list2: 'Guaranteed genuine spare parts',
+                about_list3: 'Deep import experience',
+                company_info_title: 'Official Company Data',
+                company_info_subtitle: 'Commercial registration and approved official data',
+                company_info_capital_label: 'Capital',
+                company_info_capital_value: '3,000,000 Libyan Dinar',
+                company_info_reg_label: 'Commercial Registration No.',
+                company_info_date_label: 'Foundation Date',
+                company_info_license_label: 'License No.',
+                company_info_tax_label: 'Tax No.',
+                company_info_chamber_label: 'Chamber of Commerce No.',
+                company_info_stat_label: 'Statistical Code',
+                why_eyebrow: 'Why Us?',
+                why_title: 'Reasons That Make Us Your First Choice',
+                why_desc: 'We are committed to the highest quality standards in every step of our journey.',
+                why1_title: 'Exceptional Quality',
+                why1_desc: 'We carefully select our cars and spare parts according to high quality standards.',
+                why2_title: 'Reliable Sources',
+                why2_desc: 'We deal with the best global factories and suppliers of cars and spare parts.',
+                why3_title: 'Import Experience',
+                why3_desc: 'We benefit from deep experience in importing cars and spare parts.',
+                why4_title: 'Precise Selection',
+                why4_desc: 'We care about the finest details from choosing the car to delivering it to the customer.',
+                contact_eyebrow: 'Contact Us',
+                contact_title: 'We Are Here to Serve You',
+                contact_desc: 'Our team is ready to answer your inquiries at any time.',
+                contact_whatsapp_label: 'WhatsApp / Phone',
+                contact_address_label: 'Address',
+                contact_address: 'Benghazi - Bu Hadi',
+                company_location_label: 'Company Location',
+                company_location: 'Benghazi - Bu Hadi',
+                cta_title: 'Ready to Start With Us?',
+                cta_desc: 'Contact the Al-Massar Al-Mutajadded team and discover a world of quality and authenticity.',
+                cta_btn_whatsapp: 'Contact via WhatsApp',
+                cta_btn_call: 'Call Us',
+                footer_about: 'A leading company in importing cars and genuine spare parts, committed to the highest quality standards to provide our customers with a reliable experience.',
+                footer_links_title: 'Quick Links',
+                footer_contact_title: 'Contact Us'
+            }
+        };
+
+        let currentLang = 'ar';
+        const langBtns = [document.getElementById('langBtn'), document.getElementById('floatLangBtn')];
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                const isEn = currentLang === 'en';
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+                langBtns.forEach(b => b.textContent = isEn ? 'AR' : 'EN');
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (isEn && translations.en[key]) {
+                        el.innerHTML = translations.en[key];
+                    } else {
+                        if (!el.dataset.ar) el.dataset.ar = el.innerHTML;
+                        el.innerHTML = el.dataset.ar;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
